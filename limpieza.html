@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Servicios de Limpieza en Tarragona | MudanzasPro</title>
+
+    <meta name="description"
+          content="Servicios de limpieza profesional en Tarragona para hogares, oficinas y locales.
+          Limpieza por horas, mantenimiento regular, fin de obra y post-mudanza." />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ── GREEN THEME FOR LIMPIEZA ── */
+        :root {
+            --green: #1e8c4a;
+            --green-dk: #156638;
+            --green-light: #e8f5ee;
+        }
+
+        /* Hero override for limpieza */
+        .limpieza-hero {
+            background: linear-gradient(135deg, #0d3320 0%, #1e5c35 60%, #1a7a7a 100%);
+        }
+
+        /* Section label green */
+        .label-green { color: var(--green) !important; }
+
+        /* ── SERVICE TYPE CARDS ── */
+        .clean-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .clean-type-card {
+            background: #fff;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 1.8rem 1.6rem;
+            transition: border-color .2s, box-shadow .2s, transform .15s;
+            display: flex;
+            flex-direction: column;
+        }
+        .clean-type-card:hover {
+            border-color: var(--green);
+            box-shadow: 0 6px 24px rgba(30,140,74,.1);
+            transform: translateY(-3px);
+        }
+        .clean-type-icon { font-size: 2rem; margin-bottom: .8rem; }
+        .clean-type-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; color: #1a1a2e; }
+        .clean-type-card p { font-size: .9rem; color: #6b7280; line-height: 1.6; flex: 1; }
+        .clean-type-card a {
+            display: inline-block;
+            margin-top: 1.2rem;
+            color: var(--green);
+            font-weight: 700;
+            font-size: .88rem;
+        }
+        .clean-type-card a:hover { text-decoration: underline; }
+
+        /* ── HOURS SECTION ── */
+        .hours-section {
+            background: #f9fafb;
+        }
+        .hours-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        .hour-card {
+            background: #fff;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 1.6rem 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transition: border-color .2s, box-shadow .2s, transform .15s;
+        }
+        .hour-card:hover {
+            border-color: var(--green);
+            box-shadow: 0 4px 18px rgba(30,140,74,.12);
+            transform: translateY(-2px);
+        }
+        .hour-card.popular { border-color: var(--green); }
+        .popular-badge {
+            position: absolute;
+            top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--green);
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .2rem .85rem;
+            border-radius: 999px;
+            white-space: nowrap;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .hour-num {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--green);
+            line-height: 1;
+        }
+        .hour-label { font-size: .85rem; color: #6b7280; margin: .3rem 0 .9rem; }
+        .hour-includes { list-style: none; text-align: left; font-size: .82rem; color: #374151; padding: 0; }
+        .hour-includes li { padding: .2rem 0; }
+        .hour-includes li::before { content: '✓ '; color: var(--green); font-weight: 800; }
+        .hours-note {
+            margin-top: 1.4rem;
+            background: #e8f5ee;
+            border-left: 4px solid var(--green);
+            padding: .85rem 1.1rem;
+            border-radius: 0 10px 10px 0;
+            font-size: .9rem;
+            color: var(--green-dk);
+        }
+        .hours-cta {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        /* ── RECURRING PLANS ── */
+        .plans-section { background: #fff; }
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .plan-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 2rem 1.8rem;
+            position: relative;
+            transition: border-color .2s, box-shadow .2s;
+            background: #fff;
+        }
+        .plan-card:hover { border-color: var(--green); box-shadow: 0 6px 24px rgba(30,140,74,.1); }
+        .plan-card.featured {
+            border-color: var(--green);
+            background: linear-gradient(160deg, #e8f5ee 0%, #fff 100%);
+        }
+        .featured-tag {
+            position: absolute;
+            top: -13px; right: 1.4rem;
+            background: var(--green);
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .22rem .85rem;
+            border-radius: 999px;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .plan-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+        .plan-label-tag {
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: .4rem;
+        }
+        .plan-name { font-size: 1.4rem; font-weight: 800; color: #1a1a2e; margin-bottom: .4rem; }
+        .plan-desc { font-size: .88rem; color: #6b7280; margin-bottom: 1.2rem; line-height: 1.55; }
+        .plan-freq {
+            display: inline-block;
+            background: var(--green-light);
+            color: var(--green-dk);
+            font-size: .82rem;
+            font-weight: 700;
+            padding: .3rem .9rem;
+            border-radius: 999px;
+            margin-bottom: 1.2rem;
+        }
+        .plan-features { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.8rem; }
+        .plan-features li { font-size: .9rem; color: #374151; display: flex; gap: .5rem; align-items: flex-start; }
+        .plan-features li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: .1rem; }
+        .plan-cta {
+            display: block;
+            text-align: center;
+            padding: .75rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: .95rem;
+            background: var(--green);
+            color: #fff;
+            transition: background .2s;
+            text-decoration: none;
+        }
+        .plan-cta:hover { background: var(--green-dk); }
+        .plan-cta.outlined {
+            background: transparent;
+            border: 2px solid var(--green);
+            color: var(--green);
+        }
+        .plan-cta.outlined:hover { background: var(--green); color: #fff; }
+        .plans-note {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: .9rem;
+            color: #6b7280;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .steps-section { background: #f9fafb; }
+        .steps-grid {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .step-item { flex: 1 1 200px; display: flex; gap: 1rem; align-items: flex-start; }
+        .step-num-g {
+            flex-shrink: 0;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .step-body h4 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; color: #1a1a2e; }
+        .step-body p { font-size: .88rem; color: #6b7280; line-height: 1.55; }
+
+        /* ── CTA BANNER ── */
+        .cta-banner-green {
+            background: linear-gradient(135deg, var(--green) 0%, #0d3320 100%);
+            color: #fff;
+            padding: 4.5rem 1.5rem;
+            text-align: center;
+        }
+        .cta-banner-green h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: .75rem; }
+        .cta-banner-green p { color: #b7e8cb; margin-bottom: 2rem; font-size: 1rem; }
+        .cta-btns-green { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-white-g {
+            background: #fff;
+            color: var(--green);
+            padding: .8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: .95rem;
+            text-decoration: none;
+            transition: opacity .2s;
+        }
+        .btn-white-g:hover { opacity: .9; }
+        .btn-ghost-g {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,.45);
+            color: #fff;
+            padding: .78rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: .95rem;
+            text-decoration: none;
+        }
+        .btn-ghost-g:hover { border-color: rgba(255,255,255,.8); }
+
+        /* ── DETAIL GRID (intro section) ── */
+        .detail-grid-clean {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .detail-grid-clean img {
+            width: 100%; border-radius: 14px; object-fit: cover; height: 380px;
+        }
+        .detail-text-clean h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 1rem; color: #1a1a2e; }
+        .detail-text-clean p { color: #555; line-height: 1.7; margin-bottom: .9rem; }
+        .checklist-green { list-style: none; padding: 0; margin-top: .8rem; display: flex; flex-direction: column; gap: .5rem; }
+        .checklist-green li { font-size: .95rem; color: #374151; display: flex; gap: .6rem; align-items: flex-start; }
+        .checklist-green li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: .1rem; }
+
+        @media (max-width: 768px) {
+            .detail-grid-clean { grid-template-columns: 1fr; }
+            .detail-grid-clean img { height: 240px; }
+            .hours-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .hours-cards { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="container">
+        <div class="topbar-left">
+            <span>📞 <a href="tel:+34694201218">+34 694 20 12 18</a></span>
+            <span>✉️ <a href="mailto:adildaoud42a@gmail.com">adildaoud42a@gmail.com</a></span>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="container nav">
+        <a href="index.html" class="logo">
+            <svg width="180" height="44" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="10" width="26" height="18" rx="2" fill="#1a7a7a"/>
+                <rect x="28" y="15" width="14" height="13" rx="2" fill="#e8a020"/>
+                <polygon points="28,15 42,15 42,20 28,20" fill="#d4901a"/>
+                <circle cx="9" cy="28" r="4" fill="#0d4d4d"/><circle cx="9" cy="28" r="2" fill="#fff"/>
+                <circle cx="33" cy="28" r="4" fill="#0d4d4d"/><circle cx="33" cy="28" r="2" fill="#fff"/>
+                <rect x="29" y="16" width="12" height="7" rx="1" fill="#a8e6e6" opacity="0.7"/>
+                <text x="50" y="28" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1a7a7a">Mudanzas</text>
+                <text x="144" y="28" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#e8a020">Pro</text>
+                <text x="50" y="39" font-family="Arial, sans-serif" font-size="9" fill="#888" letter-spacing="1">MUDANZAS &amp; LIMPIEZA</text>
+            </svg>
+        </a>
+        <nav id="main-nav">
+            <a href="index.html">Inicio</a>
+
+            <div class="nav-dropdown" id="nav-servicios">
+                <a href="services.html">Servicios</a>
+                <div class="dropdown-menu">
+                    <a href="services.html" class="drop-mudanza">
+                        <span class="drop-icon">🚚</span>
+                        Mudanzas
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="limpieza.html" class="drop-limpieza">
+                        <span class="drop-icon">🧹</span>
+                        Limpieza
+                    </a>
+                </div>
+            </div>
+            <a href="request.html" class="nav-req-mudanza">🚚 Solicitar Mudanza</a>
+            <a href="request-limpieza.html" class="nav-req-limpieza">🧹 Solicitar Limpieza</a>
+            <a href="about.html">Nosotros</a>
+            <a href="contact.html" class="nav-cta">Contacto</a>
+        </nav>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="page-hero limpieza-hero">
+    <div class="container">
+        <h1>Servicios de Limpieza en Tarragona</h1>
+        <p>Limpieza profesional para hogares, oficinas y empresas. Servicio por horas o plan recurrente adaptado a ti.</p>
+    </div>
+</section>
+
+<!-- INTRO -->
+<section class="service-detail">
+    <div class="container">
+        <div class="detail-grid-clean">
+            <div class="detail-text-clean">
+                <div class="section-label label-green">Limpieza Profesional</div>
+                <h2>Tu Espacio, Siempre Impecable</h2>
+                <p>Nuestro equipo de limpieza profesional se encarga de mantener tu hogar, oficina o empresa siempre en perfecto estado. Tanto si necesitas una limpieza puntual como un servicio regular, nos adaptamos a tus necesidades.</p>
+                <p>Utilizamos productos de alta calidad, respetuosos con el medio ambiente, y el personal más cualificado de Tarragona para ofrecerte resultados impecables.</p>
+                <ul class="checklist-green">
+                    <li>Personal de limpieza verificado y con experiencia</li>
+                    <li>Productos profesionales eco-friendly</li>
+                    <li>Horarios flexibles, incluyendo fines de semana</li>
+                    <li>Mismo profesional en cada visita (servicio regular)</li>
+                    <li>Servicio asegurado y de total confianza</li>
+                </ul>
+                <br>
+                <a href="contact.html" class="btn btn-primary" style="background:#1e8c4a;border-color:#1e8c4a;">Pedir Presupuesto Gratis</a>
+            </div>
+            <div>
+                <img src="images/casaclean.png" alt="Limpieza profesional Tarragona">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE TYPES -->
+<section class="areas-section" style="background:#f9fafb;">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label label-green">Tipos de Limpieza</div>
+            <h2 class="section-title">¿Qué Tipo de Limpieza Necesitas?</h2>
+            <p class="section-sub">Ofrecemos servicios especializados para cada espacio y situación.</p>
+        </div>
+        <div class="clean-types-grid">
+
+            <div class="clean-type-card">
+                <div class="clean-type-icon">🏠</div>
+                <h3>Limpieza de Casa o Piso</h3>
+                <p>Limpieza completa de viviendas: cocina, baños, habitaciones, suelos y ventanas. Dejamos tu hogar reluciente de arriba abajo.</p>
+                <a href="request-limpieza.html?tipo=Piso+%2F+Casa">Solicitar →</a>
+            </div>
+
+            <div class="clean-type-card">
+                <div class="clean-type-icon">🏢</div>
+                <h3>Limpieza de Oficinas</h3>
+                <p>Mantenimiento diario, semanal o quincenal de espacios de trabajo. Zonas comunes, despachos, baños y cocinas profesionales.</p>
+                <a href="request-limpieza.html?tipo=Oficina">Solicitar →</a>
+            </div>
+
+            <div class="clean-type-card">
+                <div class="clean-type-icon">🏭</div>
+                <h3>Limpieza de Empresas y Locales</h3>
+                <p>Limpieza de naves industriales, locales comerciales, tiendas y grandes superficies con equipamiento profesional.</p>
+                <a href="request-limpieza.html?tipo=Local+%2F+Empresa">Solicitar →</a>
+            </div>
+
+            <div class="clean-type-card">
+                <div class="clean-type-icon">🏗️</div>
+                <h3>Limpieza Fin de Obra</h3>
+                <p>Eliminación de polvo, escombros y residuos de construcción. Dejamos tu espacio listo para estrenar tras una reforma.</p>
+                <a href="request-limpieza.html?tipo=Piso+%2F+Casa">Solicitar →</a>
+            </div>
+
+            <div class="clean-type-card">
+                <div class="clean-type-icon">📦</div>
+                <h3>Limpieza Post-Mudanza</h3>
+                <p>Limpieza profunda antes o después de una mudanza, tanto del piso que dejas como del que estrenas. Sin rastro del anterior inquilino.</p>
+                <a href="request-limpieza.html?tipo=Piso+%2F+Casa">Solicitar →</a>
+            </div>
+
+            <div class="clean-type-card">
+                <div class="clean-type-icon">✨</div>
+                <h3>Limpieza a Fondo</h3>
+                <p>Limpieza exhaustiva de todos los rincones: armarios por dentro, electrodomésticos, azulejos, persianas y superficies difíciles.</p>
+                <a href="request-limpieza.html?tipo=Piso+%2F+Casa">Solicitar →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BY HOURS -->
+<section class="areas-section hours-section">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label label-green">Limpieza Puntual</div>
+            <h2 class="section-title">Servicio por Horas</h2>
+            <p class="section-sub">¿Necesitas una limpieza puntual? Elige las horas que necesitas y nos adaptamos a tu espacio. Ideal para limpiezas rápidas o mantenimiento ocasional.</p>
+        </div>
+
+        <div class="hours-cards">
+
+            <div class="hour-card" onclick="bookHours(2)">
+                <div class="hour-num">2h</div>
+                <div class="hour-label">Limpieza Rápida</div>
+                <ul class="hour-includes">
+                    <li>Salón y cocina</li>
+                    <li>1 baño</li>
+                    <li>Pasillos</li>
+                </ul>
+            </div>
+
+            <div class="hour-card popular" onclick="bookHours(3)">
+                <div class="popular-badge">Más Solicitado</div>
+                <div class="hour-num">3h</div>
+                <div class="hour-label">Limpieza Estándar</div>
+                <ul class="hour-includes">
+                    <li>Piso de 1–2 habitaciones</li>
+                    <li>Cocina y 1–2 baños</li>
+                    <li>Suelos y superficies</li>
+                </ul>
+            </div>
+
+            <div class="hour-card" onclick="bookHours(4)">
+                <div class="hour-num">4h</div>
+                <div class="hour-label">Limpieza Completa</div>
+                <ul class="hour-includes">
+                    <li>Piso de 2–3 habitaciones</li>
+                    <li>Cocina a fondo</li>
+                    <li>Baños + habitaciones</li>
+                </ul>
+            </div>
+
+            <div class="hour-card" onclick="bookHours(6)">
+                <div class="hour-num">6h</div>
+                <div class="hour-label">Limpieza Intensiva</div>
+                <ul class="hour-includes">
+                    <li>Casas grandes o a fondo</li>
+                    <li>Interiores de armarios</li>
+                    <li>Electrodomésticos incluidos</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="hours-note">
+            💡 <strong>¿No sabes cuántas horas necesitas?</strong> Cuéntanos el tamaño de tu espacio y te recomendamos nosotros. El presupuesto exacto lo acordamos contigo antes de empezar.
+        </div>
+        <div class="hours-cta">
+            <a href="contact.html" class="btn btn-primary" style="background:#1e8c4a;border-color:#1e8c4a;">📋 Consultar sin Compromiso</a>
+        </div>
+    </div>
+</section>
+
+<!-- RECURRING PLANS -->
+<section class="areas-section plans-section">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label label-green">Limpieza Regular</div>
+            <h2 class="section-title">Planes de Limpieza Recurrente</h2>
+            <p class="section-sub">Olvídate de preocuparte por la limpieza. Te asignamos siempre el mismo profesional, en el horario que mejor te venga, con la frecuencia que necesitas.</p>
+        </div>
+
+        <div class="plans-grid">
+
+            <!-- MENSUAL -->
+            <div class="plan-card">
+                <div class="plan-icon">🗓️</div>
+                <div class="plan-label-tag">Plan Mensual</div>
+                <div class="plan-name">Mantenimiento Mensual</div>
+                <div class="plan-desc">Una limpieza completa al mes para mantener tu hogar u oficina en perfecto estado sin esfuerzo.</div>
+                <div class="plan-freq">1 vez al mes</div>
+                <ul class="plan-features">
+                    <li>Limpieza integral del espacio</li>
+                    <li>Mismo profesional siempre</li>
+                    <li>Horario fijo a tu conveniencia</li>
+                    <li>Fácil de cancelar o pausar</li>
+                    <li>Presupuesto cerrado y sin sorpresas</li>
+                </ul>
+                <a href="contact.html" class="plan-cta outlined">Consultar Precio</a>
+            </div>
+
+            <!-- QUINCENAL -->
+            <div class="plan-card featured">
+                <div class="featured-tag">⭐ Más Popular</div>
+                <div class="plan-icon">✨</div>
+                <div class="plan-label-tag">Plan Quincenal</div>
+                <div class="plan-name">Limpieza Quincenal</div>
+                <div class="plan-desc">El equilibrio perfecto entre comodidad y frecuencia. Tu espacio siempre limpio, dos veces al mes.</div>
+                <div class="plan-freq">2 veces al mes</div>
+                <ul class="plan-features">
+                    <li>Limpieza completa cada 2 semanas</li>
+                    <li>Mismo profesional de confianza</li>
+                    <li>Horario fijo semanal</li>
+                    <li>Productos profesionales incluidos</li>
+                    <li>Gestión flexible de fechas</li>
+                    <li>Presupuesto personalizado</li>
+                </ul>
+                <a href="contact.html" class="plan-cta">Consultar Precio</a>
+            </div>
+
+            <!-- SEMANAL -->
+            <div class="plan-card">
+                <div class="plan-icon">🏆</div>
+                <div class="plan-label-tag">Plan Semanal</div>
+                <div class="plan-name">Limpieza Semanal</div>
+                <div class="plan-desc">El máximo nivel de comodidad. Tu hogar u oficina siempre impecable, semana tras semana.</div>
+                <div class="plan-freq">1 vez a la semana</div>
+                <ul class="plan-features">
+                    <li>Visita semanal en día fijo</li>
+                    <li>Mismo profesional siempre</li>
+                    <li>Limpieza completa cada visita</li>
+                    <li>Productos de alta calidad incluidos</li>
+                    <li>Ideal para familias y oficinas</li>
+                    <li>Trato personalizado y de confianza</li>
+                </ul>
+                <a href="contact.html" class="plan-cta outlined">Consultar Precio</a>
+            </div>
+
+        </div>
+
+        <p class="plans-note">
+            🤝 Todos los precios se acuerdan personalmente según el tamaño y necesidades de tu espacio. <strong>Sin letra pequeña ni sorpresas.</strong>
+        </p>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="areas-section steps-section">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label label-green">Proceso</div>
+            <h2 class="section-title">¿Cómo Funciona?</h2>
+            <p class="section-sub">Reservar tu limpieza es rápido y sencillo. Solo 4 pasos.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-item">
+                <div class="step-num-g">1</div>
+                <div class="step-body">
+                    <h4>Contáctanos</h4>
+                    <p>Llámanos, escríbenos por WhatsApp o rellena el formulario de solicitud. Respondemos en pocas horas.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num-g">2</div>
+                <div class="step-body">
+                    <h4>Elige tu Servicio</h4>
+                    <p>Limpieza por horas para una necesidad puntual, o elige entre nuestros planes mensuales, quincenales o semanales.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num-g">3</div>
+                <div class="step-body">
+                    <h4>Acordamos Precio y Fecha</h4>
+                    <p>Te damos un presupuesto personalizado sin compromiso y confirmamos fecha, hora y profesional asignado.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num-g">4</div>
+                <div class="step-body">
+                    <h4>¡Listo y Reluciente!</h4>
+                    <p>Llegamos, limpiamos y dejamos tu espacio impecable. Con los planes recurrentes, ya no tienes que preocuparte de nada.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner-green">
+    <h2>¿Listo para Tener tu Espacio Siempre Limpio?</h2>
+    <p>Presupuesto gratuito y personalizado en menos de 24 horas. Sin compromiso.</p>
+    <div class="cta-btns-green">
+        <a href="request.html" class="btn-white-g">📋 Solicitar Presupuesto</a>
+        <a href="https://wa.me/34694201218" target="_blank" class="btn-ghost-g">💬 WhatsApp Ahora</a>
+    </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section class="areas-section">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label label-green">Cobertura</div>
+            <h2 class="section-title">Limpieza en Tarragona y Provincia</h2>
+            <p class="section-sub">Operamos en Tarragona ciudad y en todas las poblaciones de la provincia.</p>
+        </div>
+        <div class="areas-grid">
+            <div class="area-column">
+                <h3>📍 Tarragona Ciudad</h3>
+                <ul>
+                    <li>Tarragona centro</li>
+                    <li>Part Alta</li>
+                    <li>Eixample</li>
+                    <li>Torreforta</li>
+                    <li>Bonavista</li>
+                </ul>
+            </div>
+            <div class="area-column">
+                <h3>📍 Camp de Tarragona</h3>
+                <ul>
+                    <li>Reus</li>
+                    <li>Salou</li>
+                    <li>Cambrils</li>
+                    <li>Vila-seca</li>
+                    <li>La Canonja</li>
+                </ul>
+            </div>
+            <div class="area-column">
+                <h3>📍 Terres de l'Ebre</h3>
+                <ul>
+                    <li>Tortosa</li>
+                    <li>Amposta</li>
+                    <li>L'Ametlla de Mar</li>
+                    <li>Deltebre</li>
+                    <li>Ulldecona</li>
+                </ul>
+            </div>
+            <div class="area-column">
+                <h3>📍 Toda la Provincia</h3>
+                <ul>
+                    <li>Valls</li>
+                    <li>El Vendrell</li>
+                    <li>Calafell</li>
+                    <li>Constantí</li>
+                    <li>Y más municipios</li>
+                </ul>
+            </div>
+        </div>
+        <div class="areas-cta">
+            <h2>¿Necesitas Servicio de Limpieza?</h2>
+            <p>Llámanos o escríbenos para recibir tu presupuesto personalizado gratis y sin compromiso.</p>
+            <a href="contact.html" class="btn btn-primary" style="background:#1e8c4a;border-color:#1e8c4a;">📋 Contactar Ahora</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Mudanzas<span style="color:var(--gold)">Pro</span></a>
+                <p>Empresa de mudanzas y limpieza profesional en Tarragona desde 2014.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Servicios de Mudanza</h4>
+                <ul>
+                    <li><a href="private-moving.html">Mudanza de Particulares</a></li>
+                    <li><a href="office-moving.html">Mudanza de Oficinas</a></li>
+                    <li><a href="moving-compan.html">Mudanza de Empresas</a></li>
+                    <li><a href="services.html">Todos los Servicios</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Servicios de Limpieza</h4>
+                <ul>
+                    <li><a href="limpieza.html">Limpieza del Hogar</a></li>
+                    <li><a href="limpieza.html">Limpieza de Oficinas</a></li>
+                    <li><a href="limpieza.html">Planes Recurrentes</a></li>
+                    <li><a href="limpieza.html">Limpieza Fin de Obra</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="tel:+34694201218">+34 694 20 12 18</a></li>
+                    <li><a href="mailto:adildaoud42a@gmail.com">adildaoud42a@gmail.com</a></li>
+                    <li><a href="https://wa.me/34694201218">WhatsApp</a></li>
+                    <li><a href="contact.html">Pedir Presupuesto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 MudanzasPro. Todos los derechos reservados.</span>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/34694201218" class="whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" fill="white"><path d="M19.11 17.93c-.29-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.34.22-.63.07-.29-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.34.43-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.49h-.55c-.19 0-.51.07-.78.36-.26.29-1 1-.1 2.43.9 1.43 2.57 3.15 6.2 4.42.86.3 1.53.48 2.06.61.87.22 1.66.19 2.29.12.7-.08 1.7-.69 1.94-1.35.24-.66.24-1.22.17-1.35-.07-.12-.26-.19-.55-.34zM16.01 3C8.83 3 3 8.82 3 16c0 2.54.74 5.02 2.13 7.15L3 29l5.99-2.09A12.94 12.94 0 0016.01 29C23.18 29 29 23.18 29 16S23.18 3 16.01 3zm0 23.67c-2.17 0-4.29-.58-6.15-1.68l-.44-.26-3.56 1.24 1.19-3.47-.29-.45A10.64 10.64 0 015.33 16c0-5.88 4.79-10.67 10.68-10.67 2.85 0 5.53 1.11 7.55 3.13A10.6 10.6 0 0126.68 16c0 5.89-4.79 10.67-10.67 10.67z"/></svg>
+</a>
+<style>
+    .whatsapp-float{position:fixed;width:65px;height:65px;bottom:25px;right:25px;background:#25D366;border-radius:50%;display:flex;justify-content:center;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.25);z-index:9999;transition:0.3s ease;text-decoration:none;}
+    .whatsapp-float:hover{transform:scale(1.1);background:#20ba5a;}
+</style>
+
+<script>
+    function bookHours(h) {
+        window.location.href = `request-limpieza.html?tipo=Piso+%2F+Casa`;
+    }
+
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('main-nav');
+    hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+
+    const navDrop = document.getElementById('nav-servicios');
+    if (navDrop) {
+        navDrop.querySelector('a').addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                navDrop.classList.toggle('open');
+            }
+        });
+    }
+</script>
+</body>
+</html>
